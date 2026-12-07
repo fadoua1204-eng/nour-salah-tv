@@ -5,142 +5,228 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nour Salah TV</title>
 <style>
-  body {
-  background-image:
-    linear-gradient(rgba(30,0,10,0.35),rgba(30,0,10,0.55)),
-    url("1BAE4176-21D6-4420-BBE1-634E706379B2.png") !important;
-  background-size: cover !important;
-  background-position: center;
-  background-attachment: fixed;
-}
-
-main {
-  background: rgba(40,0,10,0.25);
-  border: 5px double #e9bd58 !important;
-  box-shadow: inset 0 0 30px #b88a35;
-}
-
-.prayer {
-  background: linear-gradient(145deg,#83152c,#350710) !important;
-  box-shadow: 0 0 12px #cba348;
-}
-
-.prayer.active {
-  background: linear-gradient(145deg,#bd6418,#710818) !important;
-  box-shadow: 0 0 25px #ffd700 !important;
-}
-
-@media (min-width: 1000px) and (orientation: landscape) {
-  #clock {
-    font-size: 7vw !important;
-    margin: 10px 0 !important;
-  }
-  .next {
-    padding: 10px !important;
-    margin: 10px auto !important;
-  }
-  .prayers {
-    flex-wrap: nowrap !important;
-  }
-}
 *{box-sizing:border-box}
 body{
 margin:0;
-min-height:100vh;
-background:radial-gradient(ellipse at top,#771b2c,#20070d 75%);
 color:#fff3d4;
 font-family:Georgia,Arial,sans-serif;
+background:#26050d;
+background-image:linear-gradient(rgba(25,0,8,.35),rgba(25,0,8,.5)),url("1BAE4176-21D6-4420-BBE1-634E706379B2.png");
+background-position:center;
+background-size:cover;
+background-attachment:fixed;
 text-align:center;
 }
 main{
-margin:18px;
-padding:24px;
-border:3px double #d7ad50;
+margin:1vh 1vw;
+min-height:98vh;
+padding:2vh 2vw;
+border:5px double #e6bd64;
 border-radius:35px;
-min-height:94vh;
+box-shadow:inset 0 0 25px #bd8539;
 }
+header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:15px;
+}
+.brand,.location,.dates,.clockbox,.next,.verse,nav{
+background:linear-gradient(145deg,#66091c,#28030b);
+border:2px solid #e8bc5c;
+box-shadow:0 0 12px rgba(238,183,70,.5);
+border-radius:22px;
+padding:12px;
+}
+.brand{min-width:30%}
 h1{
-font-size:clamp(34px,4vw,70px);
+font-size:clamp(30px,3.8vw,65px);
 color:#f5d477;
-margin:8px;
+margin:0;
 }
-.brand{
-font-size:25px;
-letter-spacing:3px;
-color:#d7ad50;
+.subtitle{
+font-size:clamp(15px,1.8vw,30px);
+color:#f3cb75;
+}
+.location,.dates{font-size:clamp(12px,1.3vw,23px)}
+.hero{
+display:flex;
+align-items:center;
+justify-content:space-around;
+gap:4vw;
+margin:3vh 0;
+}
+.clockbox{
+width:48%;
+border-radius:65px 20px;
 }
 #clock{
-font-size:clamp(65px,10vw,160px);
+font-size:clamp(40px,7vw,140px);
 font-variant-numeric:tabular-nums;
-margin:20px 0;
+color:#ffe7a9;
 }
 .next{
-background:linear-gradient(135deg,#690c1e,#31050d);
-border:2px solid #d7ad50;
-border-radius:30px;
-padding:20px;
-margin:20px auto;
-max-width:700px;
+width:48%;
+border-radius:50px 20px;
 }
-#nextPrayer{font-size:35px}
+#nextPrayer{
+font-size:clamp(23px,3vw,55px);
+margin:5px;
+}
 #countdown{
-font-size:45px;
+font-size:clamp(30px,4vw,70px);
 color:#f5d477;
 }
 .prayers{
 display:flex;
-flex-wrap:wrap;
 justify-content:center;
-gap:12px;
-margin:30px 0;
+gap:1vw;
+margin:2vh 0;
 }
 .prayer{
-flex:1 1 120px;
-border:2px solid #cba348;
-border-radius:45px 45px 15px 15px;
-padding:22px 10px;
-background:#430b15;
+flex:1;
+min-width:0;
+background:linear-gradient(#490815,#780f25);
+border:3px double #f0c572;
+border-radius:60% 60% 16px 16px / 35% 35% 16px 16px;
+padding:2vh .5vw;
+box-shadow:0 0 10px #d5ab52;
 }
 .prayer.active{
-background:#8c2839;
-box-shadow:0 0 25px #e9b94e;
+background:linear-gradient(#b54c12,#680716);
+box-shadow:0 0 22px #ffcd55;
 }
-.ar{font-size:28px}
-.time{font-size:30px;color:#f5d477;margin-top:12px}
+.symbol{
+font-size:clamp(20px,2.4vw,40px);
+color:#f9d77d;
+}
+.ar{font-size:clamp(18px,2.3vw,40px)}
+.time{
+font-size:clamp(21px,2.8vw,48px);
+color:#ffe5a0;
+margin-top:5px;
+}
 .verse{
-border:1px solid #d7ad50;
-border-radius:20px;
-padding:20px;
-margin-top:25px;
+margin:2vh auto;
+padding:1.2vh 2vw;
+max-width:90%;
+border-radius:45px 15px;
+}
+.verse p{margin:5px}
+nav{
+display:flex;
+justify-content:space-around;
+gap:8px;
+padding:8px;
 }
 button,input,select{
-padding:12px;
-border:1px solid #d7ad50;
-border-radius:10px;
-background:#430b15;
+border:1px solid #dcb65d;
+border-radius:12px;
+background:#510a19;
 color:#fff3d4;
 font-size:16px;
+padding:10px;
 }
 button{cursor:pointer}
-#settings{padding:20px}
-small{color:#e1cfa6}
+button:focus,input:focus,select:focus{
+outline:3px solid #ffd66b;
+}
+nav button{
+flex:1;
+font-size:clamp(12px,1.4vw,23px);
+}
+#status{
+font-size:12px;
+margin:8px 0;
+}
+#panel{
+display:none;
+position:fixed;
+inset:0;
+z-index:10;
+background:rgba(15,0,5,.88);
+overflow:auto;
+padding:5vh 5vw;
+}
+.panel-inner{
+max-width:750px;
+margin:auto;
+background:#420712;
+border:3px double #e8bc5c;
+border-radius:25px;
+padding:25px;
+}
+#panelText{
+font-size:21px;
+line-height:1.8;
+white-space:pre-line;
+}
+input,select{max-width:100%}
+@media(min-width:850px) and (orientation:landscape){
+main{
+height:98vh;
+min-height:0;
+display:flex;
+flex-direction:column;
+justify-content:space-between;
+}
+.hero,.prayers,.verse{margin:1vh 0}
+.verse{max-width:100%}
+}
+@media(max-height:650px) and (orientation:landscape){
+main{padding:1vh 2vw}
+header div{padding:5px}
+h1{font-size:4vh}
+#clock{font-size:10vh}
+#nextPrayer{font-size:5vh}
+#countdown{font-size:6vh}
+.prayer{padding:1vh 4px}
+.ar,.time{font-size:4vh}
+.symbol{font-size:3vh}
+.verse{padding:4px}
+nav button{padding:4px}
+}
+@media(max-width:849px){
+header{flex-direction:column}
+.hero{flex-direction:column}
+.clockbox,.next{width:100%}
+.prayers{flex-wrap:wrap}
+.prayer{flex:1 1 28%}
+nav{flex-wrap:wrap}
+nav button{flex:1 1 28%}
+}
 </style>
 </head>
 <body>
 <main>
+<header>
+<div class="location">
+📍 <span id="location">Arrecife · Lanzarote</span>
+</div>
+<div class="brand">
 <h1>☾ نُورُ الصَّلَاةِ</h1>
-<div class="brand">NOUR SALAH TV</div>
-<p id="location">Arrecife · Lanzarote</p>
-<p id="date"></p>
-<p id="hijri"></p>
+<div class="subtitle">Nour Salah TV</div>
+</div>
+<div class="dates">
+<div id="date"></div>
+<div id="hijri"></div>
+</div>
+</header>
+
+<section class="hero">
+<div class="clockbox">
 <div id="clock">00:00:00</div>
+</div>
 <div class="next">
-<div>الصَّلَاةُ الْقَادِمَةُ</div>
-<p>Próxima oración</p>
+<div class="ar">الصَّلَاةُ الْقَادِمَةُ</div>
+<div>Próxima oración</div>
 <div id="nextPrayer">---</div>
 <div id="countdown">--:--:--</div>
 </div>
+</section>
+
 <div class="prayers" id="prayers"></div>
+
 <div class="verse">
 <div class="ar" dir="rtl">
 أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ
@@ -148,8 +234,21 @@ small{color:#e1cfa6}
 <p>Con el recuerdo de Allah se tranquilizan los corazones.</p>
 <small>سورة الرعد — 13:28</small>
 </div>
-<p id="status">Cargando horarios...</p>
-<button onclick="toggleSettings()">⚙ الإعدادات · Ajustes</button>
+
+<nav>
+<button onclick="openPanel('quran')">📖 القرآن الكريم<br>Corán</button>
+<button onclick="openPanel('duas')">🤲 الأدعية<br>Duas</button>
+<button onclick="openPanel('adhkar')">الأذكار<br>Adhkar</button>
+<button onclick="openPanel('ramadan')">☾ رمضان<br>Ramadán</button>
+<button onclick="openPanel('settings')">⚙ الإعدادات<br>Ajustes</button>
+</nav>
+<div id="status">Cargando horarios...</div>
+</main>
+
+<div id="panel">
+<div class="panel-inner">
+<h2 id="panelTitle"></h2>
+<div id="panelText"></div>
 <div id="settings" style="display:none">
 <p>Ciudad</p>
 <input id="city" value="Arrecife">
@@ -165,19 +264,21 @@ small{color:#e1cfa6}
 </select>
 <p><button onclick="saveSettings()">Guardar · حفظ</button></p>
 </div>
-<p><small>Horarios calculados. Consulta los de tu mezquita local.</small></p>
-</main>
+<button onclick="closePanel()">Cerrar · إغلاق</button>
+</div>
+</div>
+
 <script>
 var names=[
-["Fajr","الفَجْر","Fajr","☾"],
-["Sunrise","الشُّرُوق","Shuruq","☀"],
-["Dhuhr","الظُّهْر","Dhuhr","☀"],
-["Asr","العَصْر","Asr","☀"],
-["Maghrib","المَغْرِب","Maghrib","☀"],
-["Isha","العِشَاء","Isha","☾"]
+["Fajr","الْفَجْرُ","Fajr","☾"],
+["Sunrise","الشُّرُوقُ","Shuruq","☀"],
+["Dhuhr","الظُّهْرُ","Dhuhr","☀"],
+["Asr","الْعَصْرُ","Asr","☀"],
+["Maghrib","الْمَغْرِبُ","Maghrib","◒"],
+["Isha","الْعِشَاءُ","Isha","☾"]
 ];
 var times={},tomorrow={},zone="Atlantic/Canary";
-var loadedDay="",busy=false;
+var loadedDay="",busy=false,lastActive="";
 function el(id){return document.getElementById(id)}
 function pad(n){return ("0"+n).slice(-2)}
 function parts(d){
@@ -208,7 +309,9 @@ return r.data;
 function load(){
 if(busy)return;
 busy=true;
-times={};tomorrow={};render("");
+times={};tomorrow={};
+render("");
+lastActive="";
 el("status").textContent="Cargando horarios...";
 request(dateKey(0)).then(function(data){
 zone=data.meta.timezone||zone;
@@ -219,16 +322,16 @@ loadedDay=dateKey(0);
 el("location").textContent=el("city").value+" · "+el("country").value;
 var h=data.date.hijri;
 el("hijri").textContent=h.day+" "+h.month.ar+" "+h.year+" هـ";
+render("");
 return request(dateKey(1));
 }).then(function(data){
 tomorrow=data.timings;
-el("status").textContent="Horarios actualizados · AlAdhan";
+el("status").textContent="AlAdhan · Horarios calculados. Consulta tu mezquita local.";
 busy=false;
 tick();
 }).catch(function(){
 busy=false;
-el("status").textContent="No se pudieron cargar todos los horarios. Revisa la conexión o la ciudad.";
-tick();
+el("status").textContent="Error de conexión o ciudad. Revisa los ajustes.";
 });
 }
 function render(active){
@@ -236,9 +339,10 @@ el("prayers").innerHTML=names.map(function(p){
 var v=times[p[0]]||"";
 var match=v.match(/T(\d\d:\d\d)/);
 return '<div class="prayer '+(active===p[0]?'active':'')+'">'+
-'<div>'+p[3]+'</div><div class="ar">'+p[1]+'</div>'+
-'<div>'+p[2]+'</div><div class="time">'+
-(match?match[1]:"--:--")+'</div></div>';
+'<div class="symbol">'+p[3]+'</div>'+
+'<div class="ar">'+p[1]+'</div>'+
+'<div>'+p[2]+'</div>'+
+'<div class="time">'+(match?match[1]:"--:--")+'</div></div>';
 }).join("");
 }
 function tick(){
@@ -254,8 +358,9 @@ if(t>now.getTime()&&(!next||t<target)){
 next=n;target=t;
 }
 });
-if(!next&&tomorrow.Fajr){
-next=names[0];target=Date.parse(tomorrow.Fajr);
+if(!next&&tomorrow.Fajr&&Date.parse(tomorrow.Fajr)>now.getTime()){
+next=names[0];
+target=Date.parse(tomorrow.Fajr);
 }
 if(next){
 var diff=Math.max(0,Math.floor((target-now.getTime())/1000));
@@ -266,12 +371,48 @@ pad(Math.floor(diff%3600/60))+":"+pad(diff%60);
 el("nextPrayer").textContent="---";
 el("countdown").textContent="--:--:--";
 }
-render(next?next[0]:"");
+var active=next?next[0]:"";
+if(active!==lastActive){
+render(active);
+lastActive=active;
+}
 if(loadedDay&&loadedDay!==dateKey(0)&&!busy)load();
 }
-function toggleSettings(){
-var s=el("settings");
-s.style.display=s.style.display==="none"?"block":"none";
+function openPanel(type){
+el("panel").style.display="block";
+el("settings").style.display="none";
+el("panelText").textContent="";
+if(type==="settings"){
+el("panelTitle").textContent="الإعدادات · Ajustes";
+el("settings").style.display="block";
+}
+if(type==="quran"){
+el("panelTitle").textContent="القرآن الكريم · Corán";
+el("panelText").textContent="أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ\n\nCon el recuerdo de Allah se tranquilizan los corazones.\n\nCorán 13:28";
+var a=document.createElement("a");
+a.href="https://quran.com";
+a.target="_blank";
+a.rel="noopener noreferrer";
+a.style.color="#ffe3a2";
+a.textContent="Abrir el Corán";
+el("panelText").appendChild(document.createElement("br"));
+el("panelText").appendChild(a);
+}
+if(type==="duas"){
+el("panelTitle").textContent="الأدعية · Duas";
+el("panelText").textContent="رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ\n\nSeñor nuestro, concédenos el bien en esta vida y en la otra, y protégenos del castigo del Fuego.\n\nCorán 2:201";
+}
+if(type==="adhkar"){
+el("panelTitle").textContent="الأذكار · Adhkar";
+el("panelText").textContent="سُبْحَانَ اللَّهِ\n\nالْحَمْدُ لِلَّهِ\n\nاللَّهُ أَكْبَرُ\n\nأَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ\n\nلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ";
+}
+if(type==="ramadan"){
+el("panelTitle").textContent="رمضان كريم";
+el("panelText").textContent="Fajr · Inicio del ayuno\nMaghrib · Iftar\n\nLos horarios dependen de la ciudad y del método seleccionado.\n\nCalendario especial de Ramadán pendiente de incorporar.";
+}
+}
+function closePanel(){
+el("panel").style.display="none";
 }
 function saveSettings(){
 try{
@@ -279,7 +420,8 @@ localStorage.setItem("nourCity",el("city").value);
 localStorage.setItem("nourCountry",el("country").value);
 localStorage.setItem("nourMethod",el("method").value);
 }catch(e){}
-toggleSettings();load();
+closePanel();
+load();
 }
 try{
 el("city").value=localStorage.getItem("nourCity")||"Arrecife";
