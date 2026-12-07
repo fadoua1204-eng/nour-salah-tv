@@ -5,6 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nour Salah TV</title>
 <style>
+  body {
+  background-image:
+    linear-gradient(rgba(30,0,10,0.35),rgba(30,0,10,0.55)),
+    url("1BAE4176-21D6-4420-BBE1-634E706379B2.png") !important;
+  background-size: cover !important;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+main {
+  background: rgba(40,0,10,0.25);
+  border: 5px double #e9bd58 !important;
+  box-shadow: inset 0 0 30px #b88a35;
+}
+
+.prayer {
+  background: linear-gradient(145deg,#83152c,#350710) !important;
+  box-shadow: 0 0 12px #cba348;
+}
+
+.prayer.active {
+  background: linear-gradient(145deg,#bd6418,#710818) !important;
+  box-shadow: 0 0 25px #ffd700 !important;
+}
+
+@media (min-width: 1000px) and (orientation: landscape) {
+  #clock {
+    font-size: 7vw !important;
+    margin: 10px 0 !important;
+  }
+  .next {
+    padding: 10px !important;
+    margin: 10px auto !important;
+  }
+  .prayers {
+    flex-wrap: nowrap !important;
+  }
+}
 *{box-sizing:border-box}
 body{
 margin:0;
