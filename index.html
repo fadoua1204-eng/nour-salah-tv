@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nour Salah TV</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+min-height:100vh;
+background:radial-gradient(ellipse at top,#771b2c,#20070d 75%);
+color:#fff3d4;
+font-family:Georgia,Arial,sans-serif;
+text-align:center;
+}
+main{
+margin:18px;
+padding:24px;
+border:3px double #d7ad50;
+border-radius:35px;
+min-height:94vh;
+}
+h1{
+font-size:clamp(34px,4vw,70px);
+color:#f5d477;
+margin:8px;
+}
+.brand{
+font-size:25px;
+letter-spacing:3px;
+color:#d7ad50;
+}
+#clock{
+font-size:clamp(65px,10vw,160px);
+font-variant-numeric:tabular-nums;
+margin:20px 0;
+}
+.next{
+background:linear-gradient(135deg,#690c1e,#31050d);
+border:2px solid #d7ad50;
+border-radius:30px;
+padding:20px;
+margin:20px auto;
+max-width:700px;
+}
+#nextPrayer{font-size:35px}
+#countdown{
+font-size:45px;
+color:#f5d477;
+}
+.prayers{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:12px;
+margin:30px 0;
+}
+.prayer{
+flex:1 1 120px;
+border:2px solid #cba348;
+border-radius:45px 45px 15px 15px;
+padding:22px 10px;
+background:#430b15;
+}
+.prayer.active{
+background:#8c2839;
+box-shadow:0 0 25px #e9b94e;
+}
+.ar{font-size:28px}
+.time{font-size:30px;color:#f5d477;margin-top:12px}
+.verse{
+border:1px solid #d7ad50;
+border-radius:20px;
+padding:20px;
+margin-top:25px;
+}
+button,input,select{
+padding:12px;
+border:1px solid #d7ad50;
+border-radius:10px;
+background:#430b15;
+color:#fff3d4;
+font-size:16px;
+}
+button{cursor:pointer}
+#settings{padding:20px}
+small{color:#e1cfa6}
+</style>
+</head>
+<body>
+<main>
+<h1>☾ نُورُ الصَّلَاةِ</h1>
+<div class="brand">NOUR SALAH TV</div>
+<p id="location">Arrecife · Lanzarote</p>
+<p id="date"></p>
+<p id="hijri"></p>
+<div id="clock">00:00:00</div>
+<div class="next">
+<div>الصَّلَاةُ الْقَادِمَةُ</div>
+<p>Próxima oración</p>
+<div id="nextPrayer">---</div>
+<div id="countdown">--:--:--</div>
+</div>
+<div class="prayers" id="prayers"></div>
+<div class="verse">
+<div class="ar" dir="rtl">
+أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ
+</div>
+<p>Con el recuerdo de Allah se tranquilizan los corazones.</p>
+<small>سورة الرعد — 13:28</small>
+</div>
+<p id="status">Cargando horarios...</p>
+<button onclick="toggleSettings()">⚙ الإعدادات · Ajustes</button>
+<div id="settings" style="display:none">
+<p>Ciudad</p>
+<input id="city" value="Arrecife">
+<p>País</p>
+<input id="country" value="Spain">
+<p>Método de cálculo</p>
+<select id="method">
+<option value="3">Muslim World League</option>
+<option value="21">Marruecos</option>
+<option value="2">ISNA</option>
+<option value="4">Umm al-Qura</option>
+<option value="5">Egipto</option>
+</select>
+<p><button onclick="saveSettings()">Guardar · حفظ</button></p>
+</div>
+<p><small>Horarios calculados. Consulta los de tu mezquita local.</small></p>
+</main>
+<script>
+var names=[
+["Fajr","الفَجْر","Fajr","☾"],
+["Sunrise","الشُّرُوق","Shuruq","☀"],
+["Dhuhr","الظُّهْر","Dhuhr","☀"],
+["Asr","العَصْر","Asr","☀"],
+["Maghrib","المَغْرِب","Maghrib","☀"],
+["Isha","العِشَاء","Isha","☾"]
+];
+var times={},tomorrow={},zone="Atlantic/Canary";
+var loadedDay="",busy=false;
+function el(id){return document.getElementById(id)}
+function pad(n){return ("0"+n).slice(-2)}
+function parts(d){
+var p=new Intl.DateTimeFormat("en-GB",{
+timeZone:zone,year:"numeric",month:"2-digit",
+day:"2-digit",hour:"2-digit",minute:"2-digit",
+second:"2-digit",hourCycle:"h23"
+}).formatToParts(d);
+var a={};
+p.forEach(function(x){a[x.type]=x.value});
+return a;
+}
+function dateKey(offset){
+var p=parts(new Date());
+var d=new Date(Date.UTC(+p.year,+p.month-1,+p.day+offset));
+return pad(d.getUTCDate())+"-"+pad(d.getUTCMonth()+1)+"-"+d.getUTCFullYear();
+}
+function request(day){
+var url="https://api.aladhan.com/v1/timingsByCity/"+day+
+"?city="+encodeURIComponent(el("city").value)+
+"&country="+encodeURIComponent(el("country").value)+
+"&method="+el("method").value+"&iso8601=true";
+return fetch(url).then(function(r){return r.json()}).then(function(r){
+if(r.code!==200)throw Error("API");
+return r.data;
+});
+}
+function load(){
+if(busy)return;
+busy=true;
+times={};tomorrow={};render("");
+el("status").textContent="Cargando horarios...";
+request(dateKey(0)).then(function(data){
+zone=data.meta.timezone||zone;
+return request(dateKey(0));
+}).then(function(data){
+times=data.timings;
+loadedDay=dateKey(0);
+el("location").textContent=el("city").value+" · "+el("country").value;
+var h=data.date.hijri;
+el("hijri").textContent=h.day+" "+h.month.ar+" "+h.year+" هـ";
+return request(dateKey(1));
+}).then(function(data){
+tomorrow=data.timings;
+el("status").textContent="Horarios actualizados · AlAdhan";
+busy=false;
+tick();
+}).catch(function(){
+busy=false;
+el("status").textContent="No se pudieron cargar todos los horarios. Revisa la conexión o la ciudad.";
+tick();
+});
+}
+function render(active){
+el("prayers").innerHTML=names.map(function(p){
+var v=times[p[0]]||"";
+var match=v.match(/T(\d\d:\d\d)/);
+return '<div class="prayer '+(active===p[0]?'active':'')+'">'+
+'<div>'+p[3]+'</div><div class="ar">'+p[1]+'</div>'+
+'<div>'+p[2]+'</div><div class="time">'+
+(match?match[1]:"--:--")+'</div></div>';
+}).join("");
+}
+function tick(){
+var now=new Date(),p=parts(now);
+el("clock").textContent=p.hour+":"+p.minute+":"+p.second;
+el("date").textContent=now.toLocaleDateString("es-ES",{
+timeZone:zone,weekday:"long",year:"numeric",month:"long",day:"numeric"});
+var next=null,target=0;
+names.forEach(function(n){
+if(n[0]==="Sunrise")return;
+var t=Date.parse(times[n[0]]);
+if(t>now.getTime()&&(!next||t<target)){
+next=n;target=t;
+}
+});
+if(!next&&tomorrow.Fajr){
+next=names[0];target=Date.parse(tomorrow.Fajr);
+}
+if(next){
+var diff=Math.max(0,Math.floor((target-now.getTime())/1000));
+el("nextPrayer").textContent=next[1]+" · "+next[2];
+el("countdown").textContent=pad(Math.floor(diff/3600))+":"+
+pad(Math.floor(diff%3600/60))+":"+pad(diff%60);
+}else{
+el("nextPrayer").textContent="---";
+el("countdown").textContent="--:--:--";
+}
+render(next?next[0]:"");
+if(loadedDay&&loadedDay!==dateKey(0)&&!busy)load();
+}
+function toggleSettings(){
+var s=el("settings");
+s.style.display=s.style.display==="none"?"block":"none";
+}
+function saveSettings(){
+try{
+localStorage.setItem("nourCity",el("city").value);
+localStorage.setItem("nourCountry",el("country").value);
+localStorage.setItem("nourMethod",el("method").value);
+}catch(e){}
+toggleSettings();load();
+}
+try{
+el("city").value=localStorage.getItem("nourCity")||"Arrecife";
+el("country").value=localStorage.getItem("nourCountry")||"Spain";
+el("method").value=localStorage.getItem("nourMethod")||"3";
+}catch(e){}
+render("");
+load();
+setInterval(tick,1000);
+</script>
+</body>
+</html>
